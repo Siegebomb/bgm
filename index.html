@@ -1,39 +1,33 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>BGM Auto Player</title>
 <style>
-  body { 
-    margin: 0; 
-    background: #000;
-  }
-  /* 오디오 플레이어 안 보이게 */
-  audio {
-    display: none;
-  }
+  body { margin: 0; background: #000; }
+  audio { display: none; }
 </style>
 </head>
 <body>
 
-<audio id="bgm" autoplay loop>
+<audio id="bgm" loop>
   <source src="https://confluence.nexon.com/download/attachments/2599416586/14%20KARUT%2006%20Step%20by%20Step.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-  // 크롬 자동재생 정책 우회
   document.addEventListener('DOMContentLoaded', () => {
     const bgm = document.getElementById('bgm');
 
-    // 자동재생 시도
-    const play = () => {
+    // 항상 처음부터 재생
+    bgm.currentTime = 0;
+
+    const tryPlay = () => {
       bgm.play().catch(() => {
-        // 실패 시 → 강제 mute autoplay → 잠시 뒤 unmute
+        // 자동재생 실패 → mute 로 재생 → 이후 unmute
         bgm.muted = true;
         bgm.play().then(() => {
           setTimeout(() => {
+            bgm.currentTime = 0;   // 다시 방문 시 초기화 보장
             bgm.muted = false;
             bgm.volume = 1.0;
           }, 300);
@@ -41,7 +35,7 @@
       });
     };
 
-    play();
+    tryPlay();
   });
 </script>
 
