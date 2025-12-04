@@ -1,43 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>BGM Auto Player</title>
-<style>
-  body { margin: 0; background: #000; }
-  audio { display: none; }
-</style>
-</head>
-<body>
-
-<audio id="bgm" loop>
-  <source src="https://confluence.nexon.com/download/attachments/2599416586/14%20KARUT%2006%20Step%20by%20Step.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const bgm = document.getElementById('bgm');
-
-    // 항상 처음부터 재생
-    bgm.currentTime = 0;
-
-    const tryPlay = () => {
-      bgm.play().catch(() => {
-        // 자동재생 실패 → mute 로 재생 → 이후 unmute
-        bgm.muted = true;
-        bgm.play().then(() => {
-          setTimeout(() => {
-            bgm.currentTime = 0;   // 다시 방문 시 초기화 보장
-            bgm.muted = false;
-            bgm.volume = 1.0;
-          }, 300);
-        });
+<html>
+  <body style="margin:0; padding:0; background:#000;">
+    <audio id="bgm" autoplay loop muted>
+      <source src="https://confluence.nexon.com/download/attachments/2599416586/14%20KARUT%2006%20Step%20by%20Step.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+      // 자동재생 → unmute 트릭
+      window.addEventListener('load', () => {
+        const a = document.getElementById('bgm');
+        setTimeout(() => {
+          a.muted = false;
+          a.volume = 1.0;
+        }, 300);
       });
-    };
-
-    tryPlay();
-  });
-</script>
-
-</body>
+    </script>
+  </body>
 </html>
