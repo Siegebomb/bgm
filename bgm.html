@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+    }
+    /* 영상 보이지 않게 1px 크기로 축소 */
+    #player {
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="player"></div>
+
+  <script>
+    // 1. YouTube IFrame API 로드
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        width: '1',
+        height: '1',
+        videoId: 'kuacQoR4U8I',  // <-- 네 영상 ID
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          loop: 1,
+          playlist: 'kuacQoR4U8I',
+          modestbranding: 1,
+          rel: 0,
+          fs: 0
+        },
+        events: {
+          onReady: function(e) {
+            e.target.playVideo();
+            e.target.unMute();       // 음소거 해제 시도
+            e.target.setVolume(100); // 볼륨 최대로 (필요하면 조절)
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
